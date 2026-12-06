@@ -34,19 +34,35 @@
 
 ## 公開方法
 
-ビルド不要の静的サイト（HTML / CSS / JavaScript のみ）なので、置くだけで動く。
+React + Radix UI + Tailwind CSS で作っていて、`npm run build` で `dist/` に公開用のファイルができる。
 
-- GitHub Pages：Settings → Pages → Branch を `main` / `/(root)` にする
+- GitHub Pages：Settings → Pages → Source を「GitHub Actions」にする。`main` に入るたびに自動でビルド・公開される
   （非公開リポジトリで Pages を使うには GitHub の有料プランが必要）
-- Cloudflare Pages / Netlify などの無料ホスティングでも、非公開リポジトリのまま公開できる
+- Cloudflare Pages / Netlify：ビルドコマンド `npm run build`、公開フォルダ `dist`
+
+## 開発
+
+```bash
+npm install
+npm run dev
+```
 
 ## ファイル構成
 
 ```
-index.html            画面の骨組み
-css/style.css         見た目
-js/app.js             アプリ本体（初期の部材リストもここ）
-manifest.webmanifest  ホーム画面に追加したときの設定
-sw.js                 オフライン用のキャッシュ
-icons/                アイコン
+src/store.ts            データの保存と操作（初期の部材リストもここ）
+src/mail.ts             注文メールの組み立て
+src/components/ui.tsx   ボタン・入力欄・シートなどの部品（Radix UI）
+src/views/              各画面（部材・注文リスト・履歴・設定）
+src/index.css           ブランドカラーとフォントの設定
+public/icons/           アイコン
+.github/workflows/      GitHub Pages への自動公開
 ```
+
+## デザイン
+
+KNEW-IT のブランドに合わせている。
+
+- メインカラー：オレンジ `#ef8233`（押したとき `#e0721f`、文字 `#c2621c`、薄い背景 `#fff7f0`）
+- 文字色：`#0f172a`（見出し）／ `#475569`（本文）、線 `#e2e8f0`
+- フォント：Noto Sans JP（日本語）、Manrope（数字・英字）

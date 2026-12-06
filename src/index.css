@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* KNEW-IT のブランドカラーとフォントに合わせる */
+@theme {
+  --color-brand: #ef8233;
+  --color-brand-dark: #e0721f;
+  --color-brand-text: #c2621c;
+  --color-brand-soft: #fff7f0;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-sub: #64748b;
+  --color-muted: #94a3b8;
+  --color-line: #e2e8f0;
+  --color-off: #f8fafc;
+
+  --font-sans: "Manrope", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+
+  --ease-brand: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-off text-body font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: #ef823333;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility num {
+  font-family: "Manrope", "Noto Sans JP", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes sheet-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sheet[data-state="open"] { animation: sheet-in .32s var(--ease-brand); }
+.sheet[data-state="closed"] { animation: sheet-out .2s ease-in; }
+.overlay[data-state="open"] { animation: fade-in .2s ease-out; }
+.overlay[data-state="closed"] { animation: fade-out .15s ease-in; }
+.alert[data-state="open"] { animation: pop-in .2s var(--ease-brand); }
+.toast[data-state="open"] { animation: toast-in .25s var(--ease-brand); }
+.toast[data-state="closed"] { animation: fade-out .15s ease-in; }
