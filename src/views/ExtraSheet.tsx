@@ -3,6 +3,7 @@ import { Checkbox } from 'radix-ui';
 import { CheckIcon } from '@radix-ui/react-icons';
 import { actions, allCategories, getState, useStore } from '../store';
 import { Button, Field, SelectField, Sheet, useToast } from '../components/ui';
+import { CategoryField } from '../components/CategoryField';
 
 export function ExtraSheet({
   open,
@@ -81,6 +82,14 @@ export function ExtraSheet({
           </Checkbox.Root>
           <span className="text-[15px] font-bold text-ink">部材リストにも登録する</span>
         </label>
+        {form.register && (
+          <CategoryField
+            key={String(open)}
+            value={form.category}
+            onChange={(category) => setForm({ ...form, category })}
+            categories={allCategories(getState())}
+          />
+        )}
         <div className="pt-2">
           <Button type="submit" block>
             注文リストに入れる

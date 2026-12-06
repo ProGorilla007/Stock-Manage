@@ -261,6 +261,10 @@ export function groupedCart(s: State): CartGroup[] {
 
 /* ---------------- actions ---------------- */
 
+function withCategory(categories: string[], category: string) {
+  return category && !categories.includes(category) ? [...categories, category] : categories;
+}
+
 export const actions = {
   setQty(itemId: string, qty: number) {
     const q = Math.max(0, Math.min(9999, Math.floor(qty) || 0));
@@ -287,8 +291,9 @@ export const actions = {
   addExtra(ex: Omit<Extra, 'id'>, register: boolean, category: string) {
     setState((s) => {
       if (register) {
-        const item: Item = { id: uid(), name: ex.name, code: ex.code, spec: ex.spec, unit: ex.unit, supplierId: ex.supplierId, category };
-        return { ...s, items: [...s.items, item], cart: { ...s.cart, [item.id]: ex.qty } };
+        const cat = category.trim() || s.categories[0];
+        const item: Item = { id: uid(), name: ex.name, code: ex.code, spec: ex.spec, unit: ex.unit, supplierId: ex.supplierId, category: cat };
+        return { ...s, categories: withCategory(s.categories, cat), items: [...s.items, item], cart: { ...s.cart, [item.id]: ex.qty } };
       }
       return { ...s, extras: [...s.extras, { ...ex, id: uid() }] };
     });
@@ -334,6 +339,8 @@ export const actions = {
   saveItem(data: Omit<Item, 'id'>, id?: string) {
     setState((s) => ({
       ...s,
+      // 新しく作った分類なら、分類一覧の最後に足す
+      categories: withCategory(s.categories, data.category),
       items: id ? s.items.map((i) => (i.id === id ? { ...i, ...data } : i)) : [...s.items, { id: uid(), ...data }],
     }));
   },

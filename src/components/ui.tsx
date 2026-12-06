@@ -79,7 +79,8 @@ export function SelectField({
   label: string;
   value: string;
   onValueChange: (v: string) => void;
-  options: { value: string; label: string }[];
+  /** action: 選ぶと何かが始まる項目（区切り線の下に、オレンジの文字で出す） */
+  options: { value: string; label: string; action?: boolean }[];
 }) {
   return (
     <div>
@@ -105,7 +106,12 @@ export function SelectField({
                 <Select.Item
                   key={o.value}
                   value={o.value}
-                  className="relative flex h-11 cursor-default items-center rounded-lg pr-3 pl-9 text-[15px] text-ink outline-none select-none data-[highlighted]:bg-brand-soft data-[state=checked]:font-bold"
+                  className={clsx(
+                    'relative flex h-11 cursor-default items-center rounded-lg pr-3 pl-9 text-[15px] outline-none select-none data-[highlighted]:bg-brand-soft data-[state=checked]:font-bold',
+                    o.action
+                      ? 'mt-1 font-bold text-brand-text before:absolute before:inset-x-2 before:-top-0.5 before:h-px before:bg-line'
+                      : 'text-ink',
+                  )}
                 >
                   <Select.ItemIndicator className="absolute left-3">
                     <CheckIcon className="size-4 text-brand" />

@@ -15,6 +15,7 @@ import {
   type MailApp,
   type Supplier,
 } from '../store';
+import { CategoryField } from '../components/CategoryField';
 import { Button, Field, PartLabel, SectionLabel, SelectField, Sheet, TextArea, useConfirm, useToast } from '../components/ui';
 
 export type SettingsPage = '' | 'items' | 'suppliers' | 'mail' | 'backup';
@@ -158,8 +159,8 @@ function ItemSheet({ item, onClose }: { item: Item | 'new' | null; onClose: () =
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!form.name.trim()) return;
-          actions.saveItem({ ...form, name: form.name.trim(), code: form.code.trim(), spec: form.spec.trim(), unit: form.unit.trim() }, isNew ? undefined : (item as Item).id);
+          if (!form.name.trim() || !form.category.trim()) return;
+          actions.saveItem({ ...form, name: form.name.trim(), category: form.category.trim(), code: form.code.trim(), spec: form.spec.trim(), unit: form.unit.trim() }, isNew ? undefined : (item as Item).id);
           onClose();
           toast('保存しました');
         }}
@@ -168,7 +169,12 @@ function ItemSheet({ item, onClose }: { item: Item | 'new' | null; onClose: () =
         <Field label="品番（任意）" value={form.code} onChange={set('code')} placeholder="例：WTF19313WK" autoCapitalize="characters" autoCorrect="off" hint="入れると、一覧で品番が大きく表示されます" />
         <Field label="サイズ・規格（任意）" value={form.spec} onChange={set('spec')} placeholder="例：25 / 1.6mm / 20A" />
         <Field label="単位" value={form.unit} onChange={set('unit')} placeholder="個・本・巻・箱など" />
-        <SelectField label="分類" value={form.category} onValueChange={(v) => setForm({ ...form, category: v })} options={cats.map((c) => ({ value: c, label: c }))} />
+        <CategoryField
+          key={item === 'new' ? 'new' : item?.id}
+          value={form.category}
+          onChange={(category) => setForm({ ...form, category })}
+          categories={cats}
+        />
         <SelectField
           label="注文先"
           value={form.supplierId}
