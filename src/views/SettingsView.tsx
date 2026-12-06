@@ -13,7 +13,7 @@ import {
   type Item,
   type Supplier,
 } from '../store';
-import { Button, Field, SectionLabel, SelectField, Sheet, TextArea, useConfirm, useToast } from '../components/ui';
+import { Button, Field, PartLabel, SectionLabel, SelectField, Sheet, TextArea, useConfirm, useToast } from '../components/ui';
 
 export type SettingsPage = '' | 'items' | 'suppliers' | 'mail' | 'backup';
 
@@ -94,9 +94,9 @@ function ItemsPage() {
                 <li key={i.id} className="border-t border-line first:border-t-0">
                   <button type="button" onClick={() => setEditing(i)} className="flex min-h-14 w-full items-center gap-3 px-5 py-2.5 text-left active:bg-off">
                     <div className="min-w-0 flex-1">
-                      <p className="font-jp text-[15px] font-bold text-ink">{i.name}</p>
-                      <p className="num truncate text-xs font-semibold text-sub">
-                        {[i.spec, i.unit, supplierById(state, i.supplierId).name].filter(Boolean).join('　/　')}
+                      <PartLabel code={i.code} name={i.name} spec={i.spec} />
+                      <p className="mt-0.5 truncate text-[11px] font-semibold text-muted">
+                        {[i.unit, supplierById(state, i.supplierId).name].filter(Boolean).join('　/　')}
                       </p>
                     </div>
                     <ChevronRightIcon className="size-4 shrink-0 text-muted" />
@@ -123,15 +123,15 @@ function ItemSheet({ item, onClose }: { item: Item | 'new' | null; onClose: () =
   const confirm = useConfirm();
   const toast = useToast();
   const isNew = item === 'new';
-  const [form, setForm] = useState<Omit<Item, 'id'>>({ name: '', spec: '', unit: '個', category: '', supplierId: '' });
+  const [form, setForm] = useState<Omit<Item, 'id'>>({ name: '', code: '', spec: '', unit: '個', category: '', supplierId: '' });
 
   useEffect(() => {
     if (!item) return;
     const s = getState();
     setForm(
       item === 'new'
-        ? { name: '', spec: '', unit: '個', category: s.categories[0], supplierId: s.suppliers[0].id }
-        : { name: item.name, spec: item.spec, unit: item.unit, category: item.category, supplierId: item.supplierId },
+        ? { name: '', code: '', spec: '', unit: '個', category: s.categories[0], supplierId: s.suppliers[0].id }
+        : { name: item.name, code: item.code, spec: item.spec, unit: item.unit, category: item.category, supplierId: item.supplierId },
     );
   }, [item]);
 
@@ -145,13 +145,14 @@ function ItemSheet({ item, onClose }: { item: Item | 'new' | null; onClose: () =
         onSubmit={(e) => {
           e.preventDefault();
           if (!form.name.trim()) return;
-          actions.saveItem({ ...form, name: form.name.trim(), spec: form.spec.trim(), unit: form.unit.trim() }, isNew ? undefined : (item as Item).id);
+          actions.saveItem({ ...form, name: form.name.trim(), code: form.code.trim(), spec: form.spec.trim(), unit: form.unit.trim() }, isNew ? undefined : (item as Item).id);
           onClose();
           toast('保存しました');
         }}
       >
         <Field label="品名" required value={form.name} onChange={set('name')} placeholder="例：断熱ドレンホース" />
-        <Field label="サイズ・品番（任意）" value={form.spec} onChange={set('spec')} placeholder="例：25 / WTF19313WK" />
+        <Field label="品番（任意）" value={form.code} onChange={set('code')} placeholder="例：WTF19313WK" autoCapitalize="characters" autoCorrect="off" hint="入れると、一覧で品番が大きく表示されます" />
+        <Field label="サイズ・規格（任意）" value={form.spec} onChange={set('spec')} placeholder="例：25 / 1.6mm / 20A" />
         <Field label="単位" value={form.unit} onChange={set('unit')} placeholder="個・本・巻・箱など" />
         <SelectField label="分類" value={form.category} onValueChange={(v) => setForm({ ...form, category: v })} options={cats.map((c) => ({ value: c, label: c }))} />
         <SelectField

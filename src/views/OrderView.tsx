@@ -3,7 +3,7 @@ import { ToggleGroup } from 'radix-ui';
 import { MagnifyingGlassIcon, MinusIcon, PlusIcon, Cross2Icon } from '@radix-ui/react-icons';
 import clsx from 'clsx';
 import { actions, allCategories, useStore, type Item } from '../store';
-import { SectionLabel, Empty, Button } from '../components/ui';
+import { SectionLabel, Empty, Button, PartLabel } from '../components/ui';
 import { ExtraSheet } from './ExtraSheet';
 
 export function OrderView() {
@@ -17,7 +17,7 @@ export function OrderView() {
   const cats = useMemo(() => allCategories({ items, categories: categoriesState }), [items, categoriesState]);
   const q = query.trim().toLowerCase();
   const filtered = items.filter(
-    (i) => (category === 'all' || i.category === category) && (!q || `${i.name} ${i.spec}`.toLowerCase().includes(q)),
+    (i) => (category === 'all' || i.category === category) && (!q || `${i.code} ${i.name} ${i.spec}`.toLowerCase().includes(q)),
   );
   const shown = (category === 'all' ? cats : [category]).filter((c) => filtered.some((i) => i.category === c));
 
@@ -31,7 +31,7 @@ export function OrderView() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="部材をさがす"
+              placeholder="品番・部材名でさがす"
               className="h-11 w-full rounded-full bg-off pr-10 pl-10 text-[16px] text-ink outline-none placeholder:text-muted focus:ring-3 focus:ring-brand/15"
             />
             {query && (
@@ -106,8 +106,7 @@ const ItemRow = memo(function ItemRow({ item, qty }: { item: Item; qty: number }
     >
       {picked && <span className="absolute inset-y-0 left-0 w-[3px] bg-brand" />}
       <div className="min-w-0 flex-1">
-        <p className="font-jp text-[15px] leading-snug font-bold text-ink">{item.name}</p>
-        {item.spec && <p className="num mt-0.5 text-[13px] font-semibold text-sub">{item.spec}</p>}
+        <PartLabel code={item.code} name={item.name} spec={item.spec} />
       </div>
       <div className="flex shrink-0 items-center">
         <button

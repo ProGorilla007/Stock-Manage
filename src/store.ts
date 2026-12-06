@@ -11,6 +11,9 @@ export type Item = {
   id: string;
   category: string;
   name: string;
+  /** 品番（メーカーの型番）。あれば一番大きく表示する */
+  code: string;
+  /** サイズ・規格 */
   spec: string;
   unit: string;
   supplierId: string;
@@ -27,13 +30,14 @@ export type Supplier = {
 export type Extra = {
   id: string;
   name: string;
+  code: string;
   spec: string;
   qty: number;
   unit: string;
   supplierId: string;
 };
 
-export type HistoryLine = { name: string; spec: string; qty: number; unit: string };
+export type HistoryLine = { name: string; code?: string; spec: string; qty: number; unit: string };
 
 export type HistoryEntry = {
   id: string;
@@ -131,6 +135,17 @@ const DEFAULT_ITEMS: [string, string, string, string][] = [
   ['消耗品・金物', '養生テープ', '', '巻'],
 ];
 
+/** 「WTF19313WK」のような品番らしい文字列か（VP20・M10・1.6mm などのサイズは除く） */
+export function looksLikeCode(v: string) {
+  return /^(?=(?:.*[A-Za-z]){2})(?=(?:.*\d){3})[A-Za-z0-9\-\/()]{5,}$/.test(v.trim());
+}
+
+/** 以前の版で「サイズ・品番」欄に入っていた品番を、品番欄へ移す */
+function withCode<T extends { spec: string; code?: string }>(x: T): T & { code: string } {
+  if (typeof x.code === 'string') return x as T & { code: string };
+  return looksLikeCode(x.spec || '') ? { ...x, code: x.spec.trim(), spec: '' } : { ...x, code: '' };
+}
+
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 export function defaultState(): State {
@@ -143,7 +158,7 @@ export function defaultState(): State {
       { id: s1, name: '新明電材株式会社', person: 'ご担当者', email: '', cc: '' },
       { id: 'sup-other', name: 'その他', person: 'ご担当者', email: '', cc: '' },
     ],
-    items: DEFAULT_ITEMS.map(([category, name, spec, unit]) => ({ id: uid(), category, name, spec, unit, supplierId: s1 })),
+    items: DEFAULT_ITEMS.map(([category, name, spec, unit]) => withCode({ id: uid(), category, name, spec, unit, supplierId: s1 })),
     cart: {},
     extras: [],
     history: [],
@@ -159,9 +174,9 @@ export function normalize(s: Partial<State>): State {
     settings: { ...d.settings, ...(s.settings || {}) },
     categories: s.categories?.length ? s.categories : d.categories,
     suppliers: s.suppliers?.length ? s.suppliers : d.suppliers,
-    items: s.items || d.items,
+    items: (s.items || d.items).map(withCode),
     cart: s.cart || {},
-    extras: s.extras || [],
+    extras: (s.extras || []).map(withCode),
     history: s.history || [],
   };
 }
@@ -169,7 +184,11 @@ export function normalize(s: Partial<State>): State {
 function load(): State {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    return raw ? normalize(JSON.parse(raw)) : defaultState();
+    if (!raw) return defaultState();
+    const s = normalize(JSON.parse(raw));
+    // 以前の版のデータを新しい形（品番欄あり）で保存し直す
+    localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    return s;
   } catch (e) {
     console.error(e);
     return defaultState();
@@ -228,10 +247,10 @@ export function groupedCart(s: State): CartGroup[] {
   };
   for (const item of s.items) {
     const qty = s.cart[item.id];
-    if (qty > 0) push(item.supplierId, { kind: 'item', id: item.id, name: item.name, spec: item.spec, qty, unit: item.unit });
+    if (qty > 0) push(item.supplierId, { kind: 'item', id: item.id, name: item.name, code: item.code, spec: item.spec, qty, unit: item.unit });
   }
   for (const ex of s.extras) {
-    push(ex.supplierId, { kind: 'extra', id: ex.id, name: ex.name, spec: ex.spec || '', qty: ex.qty, unit: ex.unit || '' });
+    push(ex.supplierId, { kind: 'extra', id: ex.id, name: ex.name, code: ex.code || '', spec: ex.spec || '', qty: ex.qty, unit: ex.unit || '' });
   }
   return [...groups.values()];
 }
@@ -264,7 +283,7 @@ export const actions = {
   addExtra(ex: Omit<Extra, 'id'>, register: boolean, category: string) {
     setState((s) => {
       if (register) {
-        const item: Item = { id: uid(), name: ex.name, spec: ex.spec, unit: ex.unit, supplierId: ex.supplierId, category };
+        const item: Item = { id: uid(), name: ex.name, code: ex.code, spec: ex.spec, unit: ex.unit, supplierId: ex.supplierId, category };
         return { ...s, items: [...s.items, item], cart: { ...s.cart, [item.id]: ex.qty } };
       }
       return { ...s, extras: [...s.extras, { ...ex, id: uid() }] };
@@ -283,7 +302,7 @@ export const actions = {
         date: new Date().toISOString(),
         supplierId: group.supplier.id,
         supplierName: group.supplier.name,
-        lines: group.lines.map(({ name, spec, qty, unit }) => ({ name, spec, qty, unit })),
+        lines: group.lines.map(({ name, code, spec, qty, unit }) => ({ name, code: code || '', spec, qty, unit })),
       };
       return { ...s, cart, extras: s.extras.filter((e) => !extraIds.has(e.id)), history: [entry, ...s.history].slice(0, 200) };
     });
@@ -295,9 +314,11 @@ export const actions = {
       const cart = { ...s.cart };
       const extras = [...s.extras];
       for (const l of h.lines) {
-        const item = s.items.find((i) => i.name === l.name && (i.spec || '') === (l.spec || ''));
+        const item = l.code
+          ? s.items.find((i) => i.code === l.code)
+          : s.items.find((i) => !i.code && i.name === l.name && (i.spec || '') === (l.spec || ''));
         if (item) cart[item.id] = (cart[item.id] || 0) + l.qty;
-        else extras.push({ id: uid(), name: l.name, spec: l.spec, qty: l.qty, unit: l.unit, supplierId: h.supplierId });
+        else extras.push({ id: uid(), name: l.name, code: l.code || '', spec: l.spec, qty: l.qty, unit: l.unit, supplierId: h.supplierId });
       }
       return { ...s, cart, extras };
     });

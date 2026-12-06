@@ -12,7 +12,9 @@ export function fmtDateTime(iso: string) {
 }
 
 export function lineText(l: HistoryLine) {
-  return `・${l.name}${l.spec ? '　' + l.spec : ''}　${l.qty}${l.unit}`;
+  // 品番があれば先頭に。業者が品番で探せるようにする
+  const parts = [l.code, l.name, l.spec].filter(Boolean);
+  return `・${parts.join('　')}　${l.qty}${l.unit}`;
 }
 
 function fill(tpl: string, settings: Settings, supplier: Supplier, lines: HistoryLine[]) {

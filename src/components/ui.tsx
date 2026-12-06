@@ -25,7 +25,7 @@ export const Button = forwardRef<
       ref={ref}
       type="button"
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-200 select-none',
+        'inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-200 select-none outline-none focus-visible:ring-3 focus-visible:ring-brand/30',
         size === 'lg' ? 'h-13 px-6 text-[15px]' : 'h-10 px-4 text-sm',
         block && 'w-full',
         variants[variant],
@@ -264,6 +264,49 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
     <div className="px-8 py-20 text-center">
       <p className="font-jp text-base font-bold text-ink">{title}</p>
       {children && <p className="mt-2 text-sm leading-relaxed text-sub">{children}</p>}
+    </div>
+  );
+}
+
+/* ---------------- 部材の表示（品番があれば品番を主役に） ---------------- */
+
+export function PartLabel({
+  code,
+  name,
+  spec,
+  size = 'md',
+  accent,
+}: {
+  code?: string;
+  name: string;
+  spec?: string;
+  size?: 'md' | 'sm';
+  accent?: boolean;
+}) {
+  const sm = size === 'sm';
+  if (code) {
+    return (
+      <div className="min-w-0">
+        <p
+          className={clsx(
+            'num truncate leading-tight font-extrabold tracking-[-0.01em]',
+            sm ? 'text-[15px]' : 'text-[18px]',
+            accent ? 'text-brand-text' : 'text-ink',
+          )}
+        >
+          {code}
+        </p>
+        <p className={clsx('font-jp mt-0.5 truncate text-sub', sm ? 'text-[12px]' : 'text-[12.5px]')}>
+          {name}
+          {spec && <span className="num ml-1.5 font-semibold">{spec}</span>}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="min-w-0">
+      <p className={clsx('font-jp leading-snug font-bold text-ink', sm ? 'text-[14px]' : 'text-[15px]')}>{name}</p>
+      {spec && <p className={clsx('num mt-0.5 font-semibold text-sub', sm ? 'text-[12px]' : 'text-[13px]')}>{spec}</p>}
     </div>
   );
 }

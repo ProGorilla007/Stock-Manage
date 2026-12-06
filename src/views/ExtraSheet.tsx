@@ -15,13 +15,14 @@ export function ExtraSheet({
 }) {
   const suppliers = useStore((s) => s.suppliers);
   const toast = useToast();
-  const [form, setForm] = useState({ name: '', spec: '', qty: '1', unit: '個', supplierId: '', register: false, category: '' });
+  const [form, setForm] = useState({ name: '', code: '', spec: '', qty: '1', unit: '個', supplierId: '', register: false, category: '' });
 
   useEffect(() => {
     if (open) {
       const cats = allCategories(getState());
       setForm({
         name: '',
+        code: '',
         spec: '',
         qty: '1',
         unit: '個',
@@ -39,7 +40,7 @@ export function ExtraSheet({
     const name = form.name.trim();
     if (!name) return;
     actions.addExtra(
-      { name, spec: form.spec.trim(), qty: Math.max(1, parseInt(form.qty, 10) || 1), unit: form.unit.trim(), supplierId: form.supplierId },
+      { name, code: form.code.trim(), spec: form.spec.trim(), qty: Math.max(1, parseInt(form.qty, 10) || 1), unit: form.unit.trim(), supplierId: form.supplierId },
       form.register,
       form.category,
     );
@@ -56,7 +57,8 @@ export function ExtraSheet({
     >
       <form onSubmit={submit} className="space-y-4">
         <Field label="品名" required value={form.name} onChange={set('name')} placeholder="例：換気扇" />
-        <Field label="サイズ・品番（任意）" value={form.spec} onChange={set('spec')} placeholder="例：VD-15ZC" />
+        <Field label="品番（任意）" value={form.code} onChange={set('code')} placeholder="例：VD-15ZCV" autoCapitalize="characters" autoCorrect="off" />
+        <Field label="サイズ・規格（任意）" value={form.spec} onChange={set('spec')} />
         <div className="grid grid-cols-2 gap-3">
           <Field label="数量" type="number" inputMode="numeric" min={1} value={form.qty} onChange={set('qty')} />
           <Field label="単位" value={form.unit} onChange={set('unit')} />

@@ -1,7 +1,7 @@
 import { CounterClockwiseClockIcon, TrashIcon } from '@radix-ui/react-icons';
 import { actions, useStore } from '../store';
 import { fmtDateTime } from '../mail';
-import { Button, Empty, useConfirm, useToast } from '../components/ui';
+import { Button, Empty, PartLabel, useConfirm, useToast } from '../components/ui';
 
 export function HistoryView() {
   const history = useStore((s) => s.history);
@@ -20,13 +20,10 @@ export function HistoryView() {
             <p className="num text-[15px] font-extrabold text-ink">{fmtDateTime(h.date)}</p>
             <p className="truncate text-xs font-bold text-sub">{h.supplierName}</p>
           </div>
-          <ul className="mt-3 space-y-1.5 border-t border-dashed border-line pt-3">
+          <ul className="mt-3 space-y-2.5 border-t border-dashed border-line pt-3">
             {h.lines.map((l, i) => (
-              <li key={i} className="flex justify-between gap-3 text-sm">
-                <span className="font-jp text-ink">
-                  {l.name}
-                  {l.spec && <span className="num ml-1.5 text-[13px] text-sub">{l.spec}</span>}
-                </span>
+              <li key={i} className="flex items-center justify-between gap-3 text-sm">
+                <PartLabel code={l.code} name={l.name} spec={l.spec} size="sm" />
                 <span className="num shrink-0 font-bold text-ink">
                   {l.qty}
                   <span className="ml-0.5 text-xs text-sub">{l.unit}</span>

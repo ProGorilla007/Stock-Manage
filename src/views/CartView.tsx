@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Cross2Icon, EnvelopeClosedIcon, CopyIcon, CheckIcon, PlusIcon, ExclamationTriangleIcon } from '@radix-ui/react-icons';
 import { actions, groupedCart, useStore, type CartGroup } from '../store';
 import { buildMail, copyText, mailtoUrl } from '../mail';
-import { Button, Empty, SectionLabel, Sheet, useConfirm, useToast } from '../components/ui';
+import { Button, Empty, PartLabel, SectionLabel, Sheet, useConfirm, useToast } from '../components/ui';
 import { ExtraSheet } from './ExtraSheet';
 
 export function CartView({ goSettings }: { goSettings: (page: string) => void }) {
@@ -43,8 +43,7 @@ export function CartView({ goSettings }: { goSettings: (page: string) => void })
               {g.lines.map((l) => (
                 <li key={l.kind + l.id} className="flex items-center gap-3 border-t border-line py-3 pr-2 pl-5 first:border-t-0">
                   <div className="min-w-0 flex-1">
-                    <p className="font-jp text-[15px] font-bold text-ink">{l.name}</p>
-                    {l.spec && <p className="num text-[13px] font-semibold text-sub">{l.spec}</p>}
+                    <PartLabel code={l.code} name={l.name} spec={l.spec} />
                   </div>
                   <p className="num shrink-0 text-lg font-extrabold text-ink">
                     {l.qty}
