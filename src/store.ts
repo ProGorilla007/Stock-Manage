@@ -53,7 +53,11 @@ export type Settings = {
   signature: string;
   subject: string;
   body: string;
+  /** 注文メールを開くアプリ */
+  mailApp: MailApp;
 };
+
+export type MailApp = 'mail' | 'gmail';
 
 export type State = {
   version: 1;
@@ -152,7 +156,7 @@ export function defaultState(): State {
   const s1 = 'sup-shinmei';
   return {
     version: 1,
-    settings: { company: '', name: '', signature: '', subject: DEFAULT_SUBJECT, body: DEFAULT_BODY },
+    settings: { company: '', name: '', signature: '', subject: DEFAULT_SUBJECT, body: DEFAULT_BODY, mailApp: 'mail' },
     categories: CATEGORIES.slice(),
     suppliers: [
       { id: s1, name: '新明電材株式会社', person: 'ご担当者', email: '', cc: '' },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ToggleGroup } from 'radix-ui';
 import { ChevronRightIcon, PlusIcon, DownloadIcon, UploadIcon } from '@radix-ui/react-icons';
 import {
   actions,
@@ -11,6 +12,7 @@ import {
   supplierById,
   useStore,
   type Item,
+  type MailApp,
   type Supplier,
 } from '../store';
 import { Button, Field, PartLabel, SectionLabel, SelectField, Sheet, TextArea, useConfirm, useToast } from '../components/ui';
@@ -29,7 +31,7 @@ export const SETTINGS_TITLES: Record<SettingsPage, string> = {
   '': '設定',
   items: '部材の管理',
   suppliers: '注文先の管理',
-  mail: 'メールの文面',
+  mail: 'メールの設定',
   backup: 'バックアップ',
 };
 
@@ -55,7 +57,7 @@ function SettingsMenu({ setPage }: { setPage: (p: SettingsPage) => void }) {
       </div>
       <SectionLabel>メール</SectionLabel>
       <div className="border-y border-line">
-        <MenuRow label="メールの文面・自分の名前" onClick={() => setPage('mail')} />
+        <MenuRow label="メールの設定（アプリ・文面・名前）" onClick={() => setPage('mail')} />
       </div>
       <SectionLabel>データ</SectionLabel>
       <div className="border-y border-line">
@@ -339,7 +341,41 @@ function MailPage() {
         toast('保存しました');
       }}
     >
-      <Field label="会社名・屋号" value={form.company} onChange={set('company')} placeholder="例：〇〇電設" />
+      <div>
+        <span className="text-[13px] font-bold text-ink">メールを開くアプリ</span>
+        <ToggleGroup.Root
+          type="single"
+          value={form.mailApp}
+          onValueChange={(v) => {
+            if (!v) return;
+            setForm({ ...form, mailApp: v as MailApp });
+            actions.saveSettings({ mailApp: v as MailApp });
+          }}
+          className="mt-1.5 grid grid-cols-2 gap-1 rounded-full bg-off p-1 ring-1 ring-line"
+          aria-label="メールを開くアプリ"
+        >
+          {(
+            [
+              ['mail', '標準のメール'],
+              ['gmail', 'Gmail'],
+            ] as const
+          ).map(([v, label]) => (
+            <ToggleGroup.Item
+              key={v}
+              value={v}
+              className="h-10 rounded-full text-sm font-bold text-sub transition-colors data-[state=on]:bg-white data-[state=on]:text-ink data-[state=on]:shadow-[0_2px_8px_-2px_rgba(15,23,42,.15)]"
+            >
+              {label}
+            </ToggleGroup.Item>
+          ))}
+        </ToggleGroup.Root>
+        <span className="mt-1 block text-xs leading-relaxed text-sub">
+          Gmailを選ぶと、iPhoneのGmailアプリで作成画面が開きます（Gmailアプリが必要です）。
+        </span>
+      </div>
+      <div className="border-t border-line pt-5">
+        <Field label="会社名・屋号" value={form.company} onChange={set('company')} placeholder="例：〇〇電設" />
+      </div>
       <Field label="名前" value={form.name} onChange={set('name')} placeholder="例：山田" />
       <TextArea label="署名（メールの最後に入る）" value={form.signature} onChange={set('signature')} className="min-h-28" placeholder={'〇〇電設　山田太郎\nTEL 090-0000-0000'} />
       <div className="border-t border-line pt-5">

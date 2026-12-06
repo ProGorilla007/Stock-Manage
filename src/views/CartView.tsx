@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Cross2Icon, EnvelopeClosedIcon, CopyIcon, CheckIcon, PlusIcon, ExclamationTriangleIcon } from '@radix-ui/react-icons';
 import { actions, groupedCart, useStore, type CartGroup } from '../store';
-import { buildMail, copyText, mailtoUrl } from '../mail';
+import { buildMail, composeUrl, copyText, MAIL_APP_LABEL } from '../mail';
 import { Button, Empty, PartLabel, SectionLabel, Sheet, useConfirm, useToast } from '../components/ui';
 import { ExtraSheet } from './ExtraSheet';
 
@@ -123,6 +123,8 @@ function MailSheet({ group, onClose }: { group: CartGroup | null; onClose: () =>
   const g = group || last;
   if (!g) return null;
   const { subject, body } = buildMail(settings, g);
+  const app = settings.mailApp;
+  const other = app === 'gmail' ? 'mail' : 'gmail';
 
   return (
     <Sheet open={!!group} onOpenChange={(o) => !o && onClose()} title={`${g.supplier.name} への注文メール`}>
@@ -141,10 +143,10 @@ function MailSheet({ group, onClose }: { group: CartGroup | null; onClose: () =>
       </pre>
       <div className="mt-4 space-y-2">
         <a
-          href={mailtoUrl(g.supplier, subject, body)}
+          href={composeUrl(app, g.supplier, subject, body)}
           className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-[0_10px_24px_-12px_rgba(239,130,51,.8)] active:bg-brand-dark"
         >
-          <EnvelopeClosedIcon className="size-4" /> メールアプリで開く
+          <EnvelopeClosedIcon className="size-4" /> {MAIL_APP_LABEL[app]}で開く
         </a>
         <Button
           variant="outline"
@@ -153,6 +155,12 @@ function MailSheet({ group, onClose }: { group: CartGroup | null; onClose: () =>
         >
           <CopyIcon /> 本文をコピー（LINE・FAX用）
         </Button>
+        <a
+          href={composeUrl(other, g.supplier, subject, body)}
+          className="block py-2 text-center text-[13px] font-bold text-sub underline underline-offset-4"
+        >
+          {MAIL_APP_LABEL[other]}で開く
+        </a>
       </div>
       <div className="mt-5 border-t border-line pt-5">
         <p className="mb-3 text-[13px] leading-relaxed text-sub">

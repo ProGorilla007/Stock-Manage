@@ -1,4 +1,4 @@
-import type { CartGroup, HistoryLine, Settings, Supplier } from './store';
+import type { CartGroup, HistoryLine, MailApp, Settings, Supplier } from './store';
 
 export function todayLabel(d = new Date()) {
   const w = '日月火水木金土'[d.getDay()];
@@ -44,6 +44,23 @@ export function mailtoUrl(supplier: Supplier, subject: string, body: string) {
   params.push('subject=' + encodeURIComponent(subject));
   params.push('body=' + encodeURIComponent(body.replace(/\n/g, '\r\n')));
   return `mailto:${to}?${params.join('&')}`;
+}
+
+/** iPhoneのGmailアプリで、宛先・件名・本文を入れた作成画面を開くURL */
+export function gmailUrl(supplier: Supplier, subject: string, body: string) {
+  const params: string[] = [];
+  const to = (supplier.email || '').trim();
+  if (to) params.push('to=' + encodeURIComponent(to));
+  if (supplier.cc?.trim()) params.push('cc=' + encodeURIComponent(supplier.cc.trim()));
+  params.push('subject=' + encodeURIComponent(subject));
+  params.push('body=' + encodeURIComponent(body));
+  return `googlegmail:///co?${params.join('&')}`;
+}
+
+export const MAIL_APP_LABEL: Record<MailApp, string> = { mail: 'メールアプリ', gmail: 'Gmail' };
+
+export function composeUrl(app: MailApp, supplier: Supplier, subject: string, body: string) {
+  return app === 'gmail' ? gmailUrl(supplier, subject, body) : mailtoUrl(supplier, subject, body);
 }
 
 export async function copyText(text: string): Promise<boolean> {
