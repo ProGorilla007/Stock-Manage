@@ -19,12 +19,20 @@ import { Button, Field, PartLabel, SectionLabel, SelectField, Sheet, TextArea, u
 
 export type SettingsPage = '' | 'items' | 'suppliers' | 'mail' | 'backup';
 
-export function SettingsView({ page, setPage }: { page: SettingsPage; setPage: (p: SettingsPage) => void }) {
+export function SettingsView({
+  page,
+  setPage,
+  onOpenGuide,
+}: {
+  page: SettingsPage;
+  setPage: (p: SettingsPage) => void;
+  onOpenGuide: () => void;
+}) {
   if (page === 'items') return <ItemsPage />;
   if (page === 'suppliers') return <SuppliersPage />;
   if (page === 'mail') return <MailPage />;
   if (page === 'backup') return <BackupPage />;
-  return <SettingsMenu setPage={setPage} />;
+  return <SettingsMenu setPage={setPage} onOpenGuide={onOpenGuide} />;
 }
 
 export const SETTINGS_TITLES: Record<SettingsPage, string> = {
@@ -45,7 +53,7 @@ function MenuRow({ label, value, onClick }: { label: string; value?: string; onC
   );
 }
 
-function SettingsMenu({ setPage }: { setPage: (p: SettingsPage) => void }) {
+function SettingsMenu({ setPage, onOpenGuide }: { setPage: (p: SettingsPage) => void; onOpenGuide: () => void }) {
   const items = useStore((s) => s.items.length);
   const suppliers = useStore((s) => s.suppliers.length);
   return (
@@ -58,6 +66,10 @@ function SettingsMenu({ setPage }: { setPage: (p: SettingsPage) => void }) {
       <SectionLabel>メール</SectionLabel>
       <div className="border-y border-line">
         <MenuRow label="メールの設定（アプリ・文面・名前）" onClick={() => setPage('mail')} />
+      </div>
+      <SectionLabel>使い方</SectionLabel>
+      <div className="border-y border-line">
+        <MenuRow label="ホーム画面に追加する方法" onClick={onOpenGuide} />
       </div>
       <SectionLabel>データ</SectionLabel>
       <div className="border-y border-line">

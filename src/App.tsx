@@ -7,6 +7,7 @@ import { OrderView } from './views/OrderView';
 import { CartView } from './views/CartView';
 import { HistoryView } from './views/HistoryView';
 import { SettingsView, SETTINGS_TITLES, type SettingsPage } from './views/SettingsView';
+import { InstallBanner, InstallGuideSheet } from './views/InstallGuide';
 
 type Tab = 'order' | 'cart' | 'history' | 'settings';
 
@@ -22,6 +23,7 @@ const TITLES: Record<Tab, string> = { order: '部材', cart: '注文リスト', 
 export default function App() {
   const [tab, setTab] = useState<Tab>('order');
   const [page, setPage] = useState<SettingsPage>('');
+  const [guideOpen, setGuideOpen] = useState(false);
   const count = useStore(cartCount);
 
   const go = (t: Tab) => {
@@ -73,6 +75,7 @@ export default function App() {
       </header>
 
       <Tabs.Content value="order" className="outline-none">
+        <InstallBanner onOpen={() => setGuideOpen(true)} />
         <OrderView />
       </Tabs.Content>
       <Tabs.Content value="cart" className="outline-none">
@@ -82,8 +85,10 @@ export default function App() {
         <HistoryView />
       </Tabs.Content>
       <Tabs.Content value="settings" className="outline-none">
-        <SettingsView page={page} setPage={(p) => { setPage(p); window.scrollTo(0, 0); }} />
+        <SettingsView page={page} setPage={(p) => { setPage(p); window.scrollTo(0, 0); }} onOpenGuide={() => setGuideOpen(true)} />
       </Tabs.Content>
+
+      <InstallGuideSheet open={guideOpen} onOpenChange={setGuideOpen} />
 
       <Tabs.List className="pb-safe fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white/95 backdrop-blur" aria-label="メニュー">
         {TABS.map(({ value, label, Icon }) => (

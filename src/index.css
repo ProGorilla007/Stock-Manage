@@ -82,3 +82,13 @@
 .alert[data-state="open"] { animation: pop-in .2s var(--ease-brand); }
 .toast[data-state="open"] { animation: toast-in .25s var(--ease-brand); }
 .toast[data-state="closed"] { animation: fade-out .15s ease-in; }
+
+/* ホーム画面追加の説明で、押す場所を示す輪 */
+@keyframes guide-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 130, 51, .45); }
+  60% { opacity: .85; box-shadow: 0 0 0 6px rgba(239, 130, 51, 0); }
+}
+.guide-pulse { animation: guide-pulse 1.8s var(--ease-brand) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .guide-pulse { animation: none; }
+}
