@@ -169,7 +169,7 @@ function IosSteps() {
         見つからないときは、メニューを上に動かして下のほうを見てください。
       </Step>
       <Step n={4} title="右上の「追加」を押す" figure={<FigAddDialog />}>
-        名前は「部材注文」のままで大丈夫です。「Webアプリとして開く」が出ていたら、オンのままにします。
+        名前は「とんやリンク」のままで大丈夫です。「Webアプリとして開く」が出ていたら、オンのままにします。
       </Step>
       <Step n={5} title="ホーム画面のアイコンから開く" figure={<FigHome />}>
         これからは、このアイコンから開いて使います。
@@ -321,7 +321,7 @@ function FigShareSheet() {
         <div className="mb-3 flex items-center gap-2 rounded-xl bg-white p-2">
           <img src={ICON} alt="" className="size-8 rounded-lg" />
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-ink">部材注文</p>
+            <p className="text-[11px] font-bold text-ink">とんやリンク</p>
             <p className="truncate text-[10px] text-sub">progorilla007.github.io</p>
           </div>
         </div>
@@ -363,7 +363,7 @@ function FigAddDialog() {
         <div className="flex items-center gap-3 rounded-xl bg-white p-3">
           <img src={ICON} alt="" className="size-12 rounded-xl" />
           <div className="min-w-0 flex-1">
-            <p className="border-b border-black/10 pb-1 text-[13px] text-ink">部材注文</p>
+            <p className="border-b border-black/10 pb-1 text-[13px] text-ink">とんやリンク</p>
             <p className="pt-1 text-[10px] text-sub">progorilla007.github.io</p>
           </div>
         </div>
@@ -392,7 +392,7 @@ function FigHome() {
           <Tap>
             <img src={ICON} alt="" className="size-11 rounded-[12px]" />
           </Tap>
-          <span className="text-[9px] font-bold text-ink">部材注文</span>
+          <span className="text-[8.5px] font-bold whitespace-nowrap text-ink">とんやリンク</span>
         </div>
       </div>
     </Phone>

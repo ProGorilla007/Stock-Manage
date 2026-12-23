@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: '部材注文',
-        short_name: '部材注文',
-        description: '車に積んだ部材の補充注文を、タップだけでメールにするアプリ',
+        name: 'とんやリンク',
+        short_name: 'とんやリンク',
+        description: '足りない部材を、タップで問屋に。職人と問屋をつなぐ部材の注文アプリ',
         lang: 'ja',
         start_url: './',
         scope: './',

@@ -79,6 +79,11 @@ function SettingsMenu({ setPage, onOpenGuide }: { setPage: (p: SettingsPage) => 
       <p className="px-5 pt-4 text-xs leading-relaxed text-sub">
         データはこのiPhoneの中だけに保存されます。機種変更の前などは「バックアップ・復元」で保存しておいてください。
       </p>
+      <div className="flex flex-col items-center px-5 pt-10 pb-4 text-center">
+        <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="size-11 rounded-xl" />
+        <p className="font-jp mt-2.5 text-[15px] font-black tracking-wide text-ink">とんやリンク</p>
+        <p className="mt-0.5 text-xs font-bold text-sub">足りない部材を、タップで問屋に。</p>
+      </div>
     </div>
   );
 }
@@ -444,7 +449,7 @@ function BackupPage() {
   const exportData = () => {
     const d = new Date();
     const p = (n: number) => String(n).padStart(2, '0');
-    const name = `部材注文バックアップ_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`;
+    const name = `とんやリンク_バックアップ_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`;
     const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' });
     const file = new File([blob], name, { type: 'application/json' });
     if (navigator.canShare?.({ files: [file] })) {
