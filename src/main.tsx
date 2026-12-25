@@ -36,3 +36,16 @@ createRoot(document.getElementById('root')!).render(
     </ToastProvider>
   </StrictMode>,
 );
+
+// 起動画面は、開いてから最低0.8秒出して、ふわっと消す。
+const splash = document.getElementById('splash');
+if (splash) {
+  const wait = Math.max(0, 800 - performance.now());
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    if (still) return splash.remove();
+    splash.style.opacity = '0';
+    splash.addEventListener('transitionend', () => splash.remove(), { once: true });
+    setTimeout(() => splash.remove(), 600);
+  }, wait);
+}
