@@ -10,10 +10,34 @@
     <meta name="apple-mobile-web-app-title" content="とんやリンク" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="icon" href="./icons/icon-192.png" />
+    <!-- 起動画面（機種別）。scripts/make-splash.cjs で作り直せる -->
+    <link rel="apple-touch-startup-image" href="./splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="./splash/splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
     <title>とんやリンク</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- アプリの準備ができるまで出す起動画面。React が表示されると置き換わる -->
+      <div style="position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif">
+        <div style="width:112px;height:112px;border-radius:28px;background:#ef8233;display:flex;align-items:center;justify-content:center">
+          <svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="22" width="60" height="10" rx="2.5" fill="#fff"/><rect x="25" y="35" width="50" height="43" rx="3.5" fill="#fff"/><rect x="45.5" y="32" width="9" height="8" fill="#0f172a"/><path d="M36 57 L46 67 L64 48" fill="none" stroke="#ef8233" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p style="margin:28px 0 0;font-size:32px;font-weight:900;letter-spacing:.06em;color:#0f172a">とんやリンク</p>
+        <div style="width:28px;height:4px;border-radius:999px;background:#ef8233;margin-top:14px"></div>
+        <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:#475569;letter-spacing:.04em">足りない部材を、タップで問屋に。</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

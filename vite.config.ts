@@ -30,6 +30,8 @@ export default defineConfig({
       workbox: {
         // 日本語フォントは分割ファイルが多いので、使った分だけ保存する
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        // 起動画面の画像はホーム画面に追加したときに iPhone が読むので、事前保存しない
+        globIgnores: ['splash/**'],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'font',
