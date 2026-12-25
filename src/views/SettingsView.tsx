@@ -83,6 +83,7 @@ function SettingsMenu({ setPage, onOpenGuide }: { setPage: (p: SettingsPage) => 
         <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="size-11 rounded-xl" />
         <p className="font-jp mt-2.5 text-[15px] font-black tracking-wide text-ink">とんやリンク</p>
         <p className="mt-0.5 text-xs font-bold text-sub">足りない部材を、タップで問屋に。</p>
+        <p className="num mt-3 text-[11px] text-sub">更新日 {__APP_BUILD__}</p>
       </div>
     </div>
   );

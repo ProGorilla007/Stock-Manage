@@ -9,6 +9,23 @@ import '@fontsource/manrope/800.css';
 import './index.css';
 import App from './App';
 import { ConfirmProvider, ToastProvider } from './components/ui';
+import { registerSW } from 'virtual:pwa-register';
+
+// 新しい版が公開されたら、自動で切り替えて開き直す。
+// ホーム画面のアプリは開きっぱなしになりやすいので、画面に戻ったときと1時間ごとにも確認する。
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    const check = () => {
+      if (navigator.onLine) reg.update().catch(() => {});
+    };
+    setInterval(check, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check();
+    });
+  },
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

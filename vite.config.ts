@@ -5,6 +5,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
+  define: {
+    // 設定画面に出す更新日（どの版を使っているか確かめる用）
+    __APP_BUILD__: JSON.stringify(
+      new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+    ),
+  },
   plugins: [
     react(),
     tailwindcss(),
